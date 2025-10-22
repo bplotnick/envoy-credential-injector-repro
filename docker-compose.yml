@@ -1,0 +1,15 @@
+services:
+  envoy:
+    image: envoyproxy/envoy:debug-dev
+    ports:
+      - "10000:10000"
+      - "9901:9901"
+    volumes:
+      - ./envoy-bad.yaml:/etc/envoy/envoy.yaml:ro
+      # - ./envoy-good.yaml:/etc/envoy/envoy.yaml:ro
+    command: /usr/local/bin/envoy -c /etc/envoy/envoy.yaml
+    depends_on:
+      - backend
+
+  backend:
+    image: kennethreitz/httpbin
